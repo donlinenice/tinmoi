@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tin tức mới, cập nhật nhanh chóng từ nhiều lĩnh vực.">
+  <title>Tin Mới 24h - Tin tức mỗi ngày</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div class="topline"><div class="container topbar"><span id="todayText"></span><span>Tin tức mỗi ngày</span></div></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">T</span><span>TIN MỚI <b>24H</b><small>TIN TỨC MỖI NGÀY</small></span></a>
+      <form id="searchForm" class="search"><input id="searchInput" type="search" placeholder="Tìm kiếm tin tức..." aria-label="Tìm kiếm"><button aria-label="Tìm kiếm">⌕</button></form>
+      <a class="admin-link" href="admin.html">Quản trị</a>
+    </div>
+  </header>
+  <nav class="nav"><div class="container nav-inner" id="categoryNav"><a class="active" href="index.html">Trang chủ</a></div></nav>
+
+  <main class="container main">
+    <div id="notice" class="notice hidden"></div>
+    <section id="homeView">
+      <div class="section-heading"><h1>Tin nổi bật</h1><span>CẬP NHẬT LIÊN TỤC</span></div>
+      <div id="featuredGrid" class="featured-grid"><div class="loading">Đang tải tin...</div></div>
+      <div class="content-layout">
+        <section class="news-column">
+          <div class="section-heading"><h2 id="listHeading">Tin mới nhất</h2><span id="resultCount"></span></div>
+          <div id="newsList" class="news-list"></div>
+          <button id="loadMore" class="load-more hidden">Xem thêm tin</button>
+        </section>
+        <aside class="sidebar">
+          <div class="side-card"><h3>Được quan tâm</h3><div id="popularList" class="popular-list"><p class="muted">Đang tải...</p></div></div>
+          <div class="side-card"><h3>Chuyên mục</h3><div id="sideCategories" class="side-categories"></div></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="articleView" class="article-view hidden">
+      <div class="breadcrumb"><a href="index.html">Trang chủ</a> / <span id="articleCategory"></span></div>
+      <article class="article">
+        <div class="article-main">
+          <div class="article-meta" id="articleMeta"></div>
+          <h1 id="articleTitle"></h1>
+          <p id="articleSummary" class="article-summary"></p>
+          <img id="articleImage" class="article-cover" alt="">
+          <div id="articleContent" class="article-content"></div>
+          <div id="articleSource" class="article-source"></div>
+        </div>
+        <aside class="sidebar"><div class="side-card"><h3>Tin liên quan</h3><div id="relatedList" class="popular-list"></div></div></aside>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container footer-inner"><div class="brand footer-brand"><span class="brand-mark">T</span><span>TIN MỚI <b>24H</b><small>TIN TỨC MỖI NGÀY</small></span></div><p>Website tin tức độc lập. Nội dung do ban biên tập quản lý.</p><small>© <span id="yearText"></span> Tin Mới 24h</small></div></footer>
+</body>
+</html>

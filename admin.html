@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản trị - Tin Mới 24h</title><link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script><script defer src="js/admin.js"></script>
+</head>
+<body class="admin-page">
+  <header class="site-header"><div class="container header-inner"><a class="brand" href="index.html"><span class="brand-mark">T</span><span>TIN MỚI <b>24H</b><small>KHU VỰC QUẢN TRỊ</small></span></a><a class="admin-link" href="index.html">← Về trang chủ</a></div></header>
+  <main class="container admin-wrap">
+    <section id="loginPanel" class="panel login-panel">
+      <h1>Đăng nhập quản trị</h1><p class="muted">Chỉ tài khoản đã được cấp quyền quản trị mới có thể đăng bài.</p>
+      <form id="loginForm" class="form-grid">
+        <label>Email<input id="email" type="email" required autocomplete="username"></label>
+        <label>Mật khẩu<input id="password" type="password" required autocomplete="current-password"></label>
+        <button class="primary-btn" type="submit">Đăng nhập</button>
+      </form><p id="loginMessage" class="form-message"></p>
+    </section>
+    <section id="dashboard" class="hidden">
+      <div class="admin-title"><div><h1>Quản lý tin tức</h1><p class="muted">Thêm, sửa, xuất bản và quản lý bài viết.</p></div><button id="logoutBtn" class="outline-btn">Đăng xuất</button></div>
+      <div class="admin-grid">
+        <section class="panel">
+          <h2 id="editorTitle">Thêm bài viết</h2>
+          <form id="articleForm" class="form-grid">
+            <input id="articleId" type="hidden">
+            <label>Tiêu đề<input id="title" required maxlength="250"></label>
+            <label>Mô tả ngắn<textarea id="summary" rows="3" maxlength="500" required></textarea></label>
+            <label>Chuyên mục<select id="category" required></select></label>
+            <label>Đường dẫn ảnh<input id="imageUrl" type="url" placeholder="https://..."></label>
+            <label>Nội dung bài viết<textarea id="content" rows="12" required placeholder="Mỗi đoạn cách nhau một dòng..."></textarea></label>
+            <div class="two-fields">
+              <label>Nguồn tin<input id="sourceName" placeholder="Tên nguồn"></label>
+              <label>Liên kết nguồn<input id="sourceUrl" type="url" placeholder="https://..."></label>
+            </div>
+            <label class="check-label"><input id="featured" type="checkbox"> Đưa vào tin nổi bật</label>
+            <label>Trạng thái<select id="status"><option value="draft">Bản nháp</option><option value="published">Xuất bản</option></select></label>
+            <div class="form-actions"><button class="primary-btn" type="submit">Lưu bài viết</button><button id="resetBtn" class="outline-btn" type="button">Làm mới</button></div>
+          </form><p id="editorMessage" class="form-message"></p>
+        </section>
+        <section class="panel">
+          <div class="list-title"><h2>Danh sách bài viết</h2><input id="adminSearch" placeholder="Lọc tiêu đề..."></div>
+          <div class="table-wrap"><table><thead><tr><th>Tiêu đề</th><th>Trạng thái</th><th>Lượt xem</th><th>Thao tác</th></tr></thead><tbody id="adminArticleRows"><tr><td colspan="4">Đang tải...</td></tr></tbody></table></div>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
